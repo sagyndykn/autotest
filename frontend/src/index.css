@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #006fee;
+  --color-brand-700: #0050b3;
+
+  --color-success-50: #f0fdf4;
+  --color-success-600: #17c964;
+  --color-success-700: #12a350;
+
+  --color-warning-50: #fffbeb;
+  --color-warning-600: #f5a524;
+  --color-warning-700: #c9820e;
+
+  --color-danger-50: #fef2f2;
+  --color-danger-600: #f31260;
+  --color-danger-700: #c20e4d;
+
+  --color-sidebar: #091524;
+  --color-sidebar-border: #1c2b3f;
+  --color-sidebar-text: #a3adc2;
+  --color-sidebar-text-hover: #e2e8f0;
+  --color-sidebar-hover: #142033;
+}
+
+body {
+  margin: 0;
+  background: #f5f6fa;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 1.5s ease-in-out infinite;
+}

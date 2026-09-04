@@ -1,0 +1,34 @@
+# Local credentials and environment overrides
+.env
+.env.*
+!.env.example
+!.env.production.example
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.production.example
+
+# Build output and local IDE files
+**/target/
+**/node_modules/
+**/dist/
+**/build/
+**/coverage/
+**/.idea/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local snapshots, recordings, and generated screenshots
+/before-*/
+/video-report/
+/*.png
+
+# One-off implementation and inspection scripts
+/implement.py
+/merchant_update.py
+/orders_implementation.py
+/update_order_form.py
+/check_orders_api.py
+/smoke_test.py
