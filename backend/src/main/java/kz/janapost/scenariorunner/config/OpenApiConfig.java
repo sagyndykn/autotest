@@ -10,9 +10,9 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class OpenApiConfig {
     @Bean
-    public OpenAPI scenarioRunnerOpenApi() {
+    public OpenAPI autoTestOpenApi() {
         return new OpenAPI()
-                .info(new Info().title("Beta Career Scenario Runner API")
+                .info(new Info().title("Beta Career AutoTest API")
                         .description("Authenticated API for managing integrations, scenarios, HTTP steps, and test orders.")
                         .version("1.0.0"))
                 .components(new Components().addSecuritySchemes("bearerAuth",

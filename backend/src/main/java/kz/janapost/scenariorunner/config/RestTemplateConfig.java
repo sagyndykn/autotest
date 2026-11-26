@@ -14,8 +14,8 @@ public class RestTemplateConfig {
     @Bean
     public RestTemplate restTemplate(
             RestTemplateBuilder builder,
-            @Value("${scenario-runner.http-executor.connect-timeout-ms}") long connectTimeoutMs,
-            @Value("${scenario-runner.http-executor.read-timeout-ms}") long readTimeoutMs) {
+            @Value("${autotest.http-executor.connect-timeout-ms}") long connectTimeoutMs,
+            @Value("${autotest.http-executor.read-timeout-ms}") long readTimeoutMs) {
         return builder
                 .setConnectTimeout(Duration.ofMillis(connectTimeoutMs))
                 .setReadTimeout(Duration.ofMillis(readTimeoutMs))

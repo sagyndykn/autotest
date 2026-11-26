@@ -2,7 +2,7 @@
 
 This repository contains the Beta Career AutoTest frontend and backend.
 
-- `backend/` — Spring Boot API and scenario runner.
+- `backend/` — the AutoTest Spring Boot API.
 - `frontend/` — React application.
 
 The authentication service is maintained separately and is not bundled in this repository. Compose runs MongoDB, the API, and the frontend. The API expects the separate authentication service at `AUTH_SERVICE_URL`; if it runs on the host computer, the default is `http://host.docker.internal:8082`.

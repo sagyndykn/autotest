@@ -12,10 +12,10 @@
     </parent>
 
     <groupId>kz.janapost</groupId>
-    <artifactId>janapost-autotest</artifactId>
+    <artifactId>autotest</artifactId>
     <version>0.1.0</version>
-    <name>janapost-autotest</name>
-    <description>Engine for defining test scenarios as a sequence of steps, executing each step, and validating its result against declarative rules</description>
+    <name>autotest</name>
+    <description>Beta Career AutoTest backend for managing integrations, test orders, scenarios, and HTTP validation</description>
 
     <properties>
         <java.version>17</java.version>
@@ -68,7 +68,7 @@
     </dependencies>
 
     <build>
-        <finalName>janapost-autotest</finalName>
+        <finalName>autotest</finalName>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
