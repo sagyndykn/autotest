@@ -12,13 +12,6 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Runs a single step end to end: pick the executor for its type, run it, then
- * judge the result against its validation rules. Execution and validation are
- * kept as two distinct outcomes in {@link ExecutionReport} on purpose — a step
- * can fail to execute (network error, bad URL) or execute fine but fail its
- * checks, and callers need to tell those apart.
- */
 @Service
 @RequiredArgsConstructor
 public class ExecutionService {

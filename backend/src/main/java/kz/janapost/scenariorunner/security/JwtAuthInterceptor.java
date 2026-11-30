@@ -5,11 +5,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.servlet.HandlerInterceptor;
 
-/**
- * Gates every request under /api/** except /api/auth/login (excluded in WebConfig).
- * Expects {@code Authorization: Bearer <token>}; on success the calling username
- * is stashed on the request so controllers can read it if they need to.
- */
 @RequiredArgsConstructor
 public class JwtAuthInterceptor implements HandlerInterceptor {
 
@@ -18,8 +13,6 @@ public class JwtAuthInterceptor implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
         if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
-            // CORS preflight — the browser never attaches Authorization to this one;
-            // let Spring's CORS handling answer it before auth is ever relevant.
             return true;
         }
 
@@ -44,7 +37,6 @@ public class JwtAuthInterceptor implements HandlerInterceptor {
         try {
             response.getWriter().write("{\"message\":\"" + message + "\"}");
         } catch (Exception ignored) {
-            // response already committed or client disconnected — nothing more to do
         }
         return false;
     }

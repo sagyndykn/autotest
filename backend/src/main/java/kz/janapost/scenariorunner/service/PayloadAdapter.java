@@ -7,7 +7,6 @@ import org.springframework.stereotype.Component;
 import lombok.RequiredArgsConstructor;
 import java.util.Map;
 
-/** Maps source dot paths to destination dot paths; unmapped fields are omitted. */
 @Component
 @RequiredArgsConstructor
 public class PayloadAdapter {

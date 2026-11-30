@@ -5,10 +5,6 @@ import lombok.Value;
 
 import java.util.List;
 
-/**
- * The overall verdict for a step's result: every individual rule outcome,
- * plus whether the step passes as a whole (all rules must pass).
- */
 @Value
 @Builder
 public class ValidationOutcome {

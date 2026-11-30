@@ -17,10 +17,6 @@ import org.springframework.web.client.RestTemplate;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/**
- * Executes an HTTP_REQUEST step: sends the call described by {@link HttpRequestSpec}
- * and folds whatever comes back — success or failure — into a {@link StepResult}.
- */
 @Slf4j
 @Component
 @RequiredArgsConstructor

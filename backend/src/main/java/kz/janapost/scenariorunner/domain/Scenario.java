@@ -8,10 +8,6 @@ import jakarta.validation.constraints.Size;
 
 import java.time.Instant;
 
-/**
- * A named, reusable test scenario. Its steps are stored separately (see {@link Step})
- * and looked up by scenarioId, so a scenario itself stays a lightweight, fast-to-list record.
- */
 @Data
 @Document(collection = "scenarios")
 public class Scenario {

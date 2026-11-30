@@ -8,18 +8,6 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/**
- * Pulls a single value out of a {@link StepResult} by a dotted/bracketed path, so
- * {@link ResultValidator} never needs to know the shape of any particular response.
- * <p>
- * Supported paths:
- * <ul>
- *   <li>{@code status} — the HTTP status code</li>
- *   <li>{@code headers.<name>} — a response header, matched case-insensitively</li>
- *   <li>{@code body} — the whole response body</li>
- *   <li>{@code body.a.b[0].c} — a path into the (already JSON-decoded) response body</li>
- * </ul>
- */
 @Component
 public class FieldExtractor {
 

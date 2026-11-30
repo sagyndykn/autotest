@@ -11,14 +11,6 @@ import java.util.List;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
-/**
- * One step within a {@link Scenario}: what to run ({@link #type}, {@link #request})
- * and how to judge whether it succeeded ({@link #validationRules}).
- * <p>
- * Steps belong to a scenario by {@link #scenarioId} rather than being embedded in it,
- * so a scenario with many steps stays cheap to load and steps can be reordered or
- * queried independently.
- */
 @Data
 @Document(collection = "steps")
 public class Step {

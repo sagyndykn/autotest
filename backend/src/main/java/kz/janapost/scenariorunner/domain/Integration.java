@@ -6,11 +6,6 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.Instant;
 
-/**
- * A registered external system that steps can be pointed at — a name and base URL
- * a tester picks from instead of pasting the same host into every step by hand.
- * Merchant API registrations are verified with a signed ping before saving.
- */
 @Data
 @Document(collection = "integrations")
 public class Integration {

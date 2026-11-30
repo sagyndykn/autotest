@@ -10,10 +10,6 @@ import org.springframework.web.reactive.function.client.WebClientResponseExcepti
 
 import java.util.Map;
 
-/**
- * Forwards every login attempt to the standalone auth-service and relays back
- * whatever it decides — this service has no password of its own to check.
- */
 @Service
 public class AuthServiceImpl implements AuthService {
 

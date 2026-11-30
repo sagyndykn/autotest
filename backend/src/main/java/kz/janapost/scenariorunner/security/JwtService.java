@@ -9,11 +9,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.core.env.Environment;
 import java.util.Arrays;
 
-/**
- * Verifies the JWT that gates every protected endpoint. This service never
- * issues tokens itself — auth-service does, using the same shared secret — it
- * only checks that a token handed to it is genuine and still valid.
- */
 @Service
 public class JwtService {
 
@@ -30,7 +25,6 @@ public class JwtService {
         this.algorithm = Algorithm.HMAC256(secret);
     }
 
-    /** Returns the jpid the token was issued for, or null if the token is invalid/expired. */
     public String verifyAndGetUsername(String token) {
         try {
             DecodedJWT decoded = JWT.require(algorithm).build().verify(token);

@@ -12,13 +12,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
 
-/**
- * Judges a {@link StepResult} against a list of {@link ValidationRule}s. This is the
- * one place that knows how to compare values — every step type produces the same
- * {@link StepResult} shape, so the same validator works for all of them.
- * <p>
- * A step passes only if every rule attached to it passes.
- */
 @Component
 @RequiredArgsConstructor
 public class ResultValidator {
