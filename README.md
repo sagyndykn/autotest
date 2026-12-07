@@ -7,7 +7,6 @@ AutoTest is a scenario runner for sending HTTP requests to configured test integ
 - `frontend/` — React application for integrations, test orders, scenarios, and run history.
 - `backend/` — Spring Boot API and scenario execution engine.
 - MongoDB — local Compose service for scenarios, steps, integrations, and run history.
-- Authentication service — separate service; it issues the bearer token used by the API.
 
 ## Run locally with Docker Compose
 
