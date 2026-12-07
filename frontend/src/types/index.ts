@@ -132,3 +132,11 @@ export interface TestOrder {
 export interface OrderTarget { id: string; name: string; format: string; endpoint: string; available: boolean }
 export interface OrderPreview { targetId: string; endpoint: string; payload: unknown }
 export interface OrderSubmission { mailNo: string; endpoint: string; payload: unknown; response: StepResult }
+export type OrderVerificationStatus = 'FOUND' | 'NOT_FOUND' | 'NOT_CONFIGURED' | 'UNSUPPORTED' | 'ERROR';
+export interface OrderVerificationResult {
+  mailNo: string;
+  targetId: string;
+  status: OrderVerificationStatus;
+  checkedAt: string;
+  message: string;
+}

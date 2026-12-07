@@ -23,8 +23,8 @@ public class TestOrderService {
     private final String aliUrl;
     private final String temuUrl;
     public TestOrderService(IntegrationService integrations, OrderPayloadAdapter adapter, MerchantRequestSigner signer, HttpStepExecutor executor,
-        @Value("${orders.ali1688.url:http://81.70.59.214:8443/all/ali1688/consolidation/receive/event}") String aliUrl,
-        @Value("${orders.temu.url:https://api-dev.janatest.kz/second-delivery/public/test/bean}") String temuUrl) {
+        @Value("${orders.ali1688.url}") String aliUrl,
+        @Value("${orders.temu.url}") String temuUrl) {
         this.integrations=integrations; this.adapter=adapter; this.signer=signer; this.executor=executor;
         this.aliUrl=validateUrl(aliUrl); this.temuUrl=validateUrl(temuUrl);
     }

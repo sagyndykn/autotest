@@ -54,6 +54,8 @@ export default function RunsPage() {
   const [scenarios, setScenarios] = useState<Scenario[]>([]);
   const [scenarioId, setScenarioId] = useState(initialScenarioId);
   const [history, setHistory] = useState<ScenarioRunSummary[]>([]);
+  const [historyQuery, setHistoryQuery] = useState('');
+  const [historyStatus, setHistoryStatus] = useState<'ALL' | 'PASSED' | 'FAILED' | 'RUNNING'>('ALL');
   const [run, setRun] = useState<ScenarioRun | null>(null);
   const [loading, setLoading] = useState(true);
   const [starting, setStarting] = useState(false);
@@ -63,6 +65,13 @@ export default function RunsPage() {
     () => scenarios.find((scenario) => scenario.id === scenarioId),
     [scenarios, scenarioId],
   );
+  const visibleHistory = useMemo(() => {
+    const query = historyQuery.trim().toLowerCase();
+    return history.filter((item) =>
+      (historyStatus === 'ALL' || item.status === historyStatus)
+      && (!query || item.scenarioName.toLowerCase().includes(query)),
+    );
+  }, [history, historyQuery, historyStatus]);
 
   useEffect(() => {
     void loadPage();
@@ -229,15 +238,38 @@ export default function RunsPage() {
       )}
 
       <section className="space-y-3">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 className="text-sm font-semibold text-slate-800">Recent runs</h2>
             <p className="mt-1 text-xs text-slate-500">Saved run history, newest first.</p>
           </div>
-          <span className="text-xs text-slate-500">{history.length} records</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <input
+              type="search"
+              value={historyQuery}
+              onChange={(event) => setHistoryQuery(event.target.value)}
+              placeholder="Filter by scenario"
+              aria-label="Filter run history by scenario"
+              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-700 outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
+            />
+            <select
+              value={historyStatus}
+              onChange={(event) => setHistoryStatus(event.target.value as typeof historyStatus)}
+              aria-label="Filter run history by status"
+              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-700 outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
+            >
+              <option value="ALL">All statuses</option>
+              <option value="PASSED">Passed</option>
+              <option value="FAILED">Failed</option>
+              <option value="RUNNING">Running</option>
+            </select>
+            <span className="text-xs text-slate-500">{visibleHistory.length} of {history.length}</span>
+          </div>
         </div>
         {history.length === 0 ? (
           <div className="rounded-xl border border-slate-200 bg-white px-4 py-6 text-sm text-slate-500">No runs yet. Your results will appear here after the first scenario run.</div>
+        ) : visibleHistory.length === 0 ? (
+          <div className="rounded-xl border border-slate-200 bg-white px-4 py-6 text-sm text-slate-500">No saved runs match these filters.</div>
         ) : (
           <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
             <table className="w-full min-w-[760px] text-left text-sm">
@@ -252,7 +284,7 @@ export default function RunsPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {history.map((item) => (
+                {visibleHistory.map((item) => (
                   <tr key={item.id} className={`hover:bg-slate-50 ${run?.id === item.id ? 'bg-brand-50/60' : ''}`}>
                     <td className="px-4 py-3 font-medium text-slate-800">
                       <button type="button" className="text-left hover:text-brand-700 focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600" onClick={() => void openRun(item)}>

@@ -1,4 +1,4 @@
-import type { TestOrder, OrderTarget, OrderPreview, OrderSubmission } from '../types';
+import type { TestOrder, OrderTarget, OrderPreview, OrderSubmission, OrderVerificationResult } from '../types';
 import { clearStoredAuth, getStoredToken } from '../auth/AuthContext';
 import type { ExecutionReport, Integration, Scenario, ScenarioRun, ScenarioRunSummary, Step } from '../types';
 
@@ -98,4 +98,7 @@ export const ordersApi = {
   generate: () => request<TestOrder>('/orders/generate', { method: 'POST' }),
   preview: (targetId: string, order: TestOrder) => request<OrderPreview>('/orders/preview', { method: 'POST', body: JSON.stringify({ targetId, order }) }),
   send: (targetId: string, order: TestOrder) => request<OrderSubmission>('/orders/send', { method: 'POST', body: JSON.stringify({ targetId, order }) }),
+  verify: (targetId: string, mailNo: string) => request<OrderVerificationResult>('/orders/verify', {
+    method: 'POST', body: JSON.stringify({ targetId, mailNo }),
+  }),
 };
