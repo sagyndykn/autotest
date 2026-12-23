@@ -33,16 +33,13 @@ export default function LoginPage() {
 
   return (
     <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-black">
-      {/* Background image */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: "url('/login.jpeg')" }}
       />
 
-      {/* Dark overlay */}
       <div className="absolute inset-0" />
 
-      {/* Login form */}
       <form
         onSubmit={handleSubmit}
         className="relative z-10 mx-4 flex w-80 max-w-[calc(100vw-32px)] flex-col gap-3"
